@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name 'gate-public-feed'
           git config user.email 'gate-public-feed@users.noreply.github.com'
-          git add data/latest.json data/health.json data/manifest.json
+          git add data/latest.json data/health.json data/manifest.json data/trade_state.json
           git diff --cached --quiet || git commit -m "data: public market snapshot run ${GITHUB_RUN_ID}"
           git push
 

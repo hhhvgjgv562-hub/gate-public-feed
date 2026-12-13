@@ -18,9 +18,22 @@ import urllib.request
 BASE = 'https://api.gateio.ws/api/v4/spot/'
 HOST = 'api.gateio.ws'
 PAIRS = ('GEOD_USDT', 'DBR_USDT')
-SCHEMA = 2
+SCHEMA = 3
 OUT = pathlib.Path('data')
 RAW = pathlib.Path('raw')
+TRADE_STATE = OUT / 'trade_state.json'
+TRADE_STATE_MAX_IDS = 4000
+
+# Staleness is judged at collection time against the real timestamps returned by Gate,
+# never against a constant. Each threshold below is the maximum tolerated age of the
+# newest returned observation for that dataset.
+STALE_THRESHOLDS_S = {
+    'book': 600,
+    'trades': 600,
+    '15m': 1800,
+    '1h': 7200,
+    '1d': 172800,
+}
 
 STEP = {'15m': 900, '1h': 3600, '1d': 86400}
 SPECS = {
@@ -181,6 +194,14 @@ def book_summary(r, pair):
         'fresh_at_capture': not flags,
         'requested_levels': SPECS['book'][1]['limit'],
         'levels': {'bids': len(bids), 'asks': len(asks)},
+        'level_coverage': {
+            'bids_pct': round(min(1.0, len(bids) / SPECS['book'][1]['limit']) * 100, 2),
+            'asks_pct': round(min(1.0, len(asks) / SPECS['book'][1]['limit']) * 100, 2),
+            'complete': len(bids) >= SPECS['book'][1]['limit']
+                        and len(asks) >= SPECS['book'][1]['limit'],
+            'missing_bids': max(0, SPECS['book'][1]['limit'] - len(bids)),
+            'missing_asks': max(0, SPECS['book'][1]['limit'] - len(asks)),
+        },
         'depth_truncated': truncated,
         'bid': bid,
         'ask': ask,
@@ -200,15 +221,18 @@ def book_summary(r, pair):
     }
 
 
-def trade_summary(r, pair):
+def trade_summary(r, pair, seen_ids=None):
     d = r.get('data')
     if not isinstance(d, list):
         raise ValueError('trades payload is not a list')
+    seen_ids = set(seen_ids or ())
     rows = []
+    new_ids = []
     seen = set()
     unknown_side = 0
     malformed = 0
     duplicates = 0
+    cross_duplicates = 0
     for x in d:
         if not isinstance(x, dict) or x.get('currency_pair') != pair:
             raise ValueError('trade identity mismatch')
@@ -217,10 +241,14 @@ def trade_summary(r, pair):
             unknown_side += 1
             continue
         tid = x.get('id')
+        tid_s = str(tid)
         if tid in seen:
             duplicates += 1
             continue
         seen.add(tid)
+        if tid_s in seen_ids:
+            cross_duplicates += 1
+            continue
         try:
             ms = x.get('create_time_ms')
             if ms in (None, ''):
@@ -235,13 +263,30 @@ def trade_summary(r, pair):
         if p <= 0 or q <= 0 or t > r['fetched_at'] + 5:
             malformed += 1
             continue
-        rows.append((t, side, p, q, p * q))
+        rows.append((t, side, p, q, p * q, tid_s))
+        new_ids.append(tid_s)
     if not rows:
+        if cross_duplicates:
+            return {
+                'status': 'no_new_trades',
+                'freshness': 'unknown',
+                'quality_flags': ['no_new_trades_since_last_run'],
+                'pair_verified': pair,
+                'requested_limit': SPECS['trades'][1]['limit'],
+                'returned_rows': len(d),
+                'count': 0,
+                'new_count': 0,
+                'dropped': {'malformed': malformed, 'unknown_side': unknown_side,
+                            'duplicate_id': duplicates,
+                            'cross_run_duplicate': cross_duplicates},
+                '_new_ids': [],
+                'note': 'every returned print was already counted in an earlier run',
+            }
         raise ValueError('no usable trades (%d malformed, %d unknown side)'
                          % (malformed, unknown_side))
     rows.sort(key=lambda z: (z[0], z[4]))
-    buy = sum(v for _, s, _, _, v in rows if s == 'buy')
-    sell = sum(v for _, s, _, _, v in rows if s == 'sell')
+    buy = sum(z[4] for z in rows if z[1] == 'buy')
+    sell = sum(z[4] for z in rows if z[1] == 'sell')
     total = buy + sell
     age = r['fetched_at'] - rows[-1][0]
     flags = []
@@ -249,9 +294,11 @@ def trade_summary(r, pair):
         flags.append('unknown_side_dropped')
     if malformed:
         flags.append('malformed_trade_dropped')
-    if age > FAST_MOVE_LIMIT_S:
+    if cross_duplicates:
+        flags.append('cross_run_duplicate_dropped')
+    if age > STALE_THRESHOLDS_S['trades']:
         flags.append('stale_last_trade')
-    if len(rows) < len(d) - duplicates - malformed - unknown_side:
+    if len(rows) < len(d) - duplicates - cross_duplicates - malformed - unknown_side:
         flags.append('rows_unexpectedly_dropped')
     return {
         'status': 'ok',
@@ -261,11 +308,14 @@ def trade_summary(r, pair):
         'requested_limit': SPECS['trades'][1]['limit'],
         'returned_rows': len(d),
         'count': len(rows),
+        'new_count': len(rows),
         'dropped': {'malformed': malformed, 'unknown_side': unknown_side,
-                    'duplicate_id': duplicates},
+                    'duplicate_id': duplicates,
+                    'cross_run_duplicate': cross_duplicates},
         'first_trade': utc(rows[0][0]),
         'last_trade': utc(rows[-1][0]),
         'last_trade_age_s': round(age, 3),
+        'stale_threshold_s': STALE_THRESHOLDS_S['trades'],
         'window_seconds': round(rows[-1][0] - rows[0][0], 3),
         'buy_usdt': round(buy, 6),
         'sell_usdt': round(sell, 6),
@@ -273,10 +323,11 @@ def trade_summary(r, pair):
         'total_usdt': round(total, 6),
         'buy_share_pct': round(buy / total * 100, 4) if total else None,
         'sell_share_pct': round(sell / total * 100, 4) if total else None,
-        'vwap': round(sum(p * q for _, _, p, q, _ in rows) / sum(q for _, _, _, q, _ in rows), 10),
-        'max_trade_usdt': round(max(v for *_, v in rows), 6),
-        'note': 'taker-side aggregate of the last %d prints; not a persistent-flow signal'
-                % len(rows),
+        'vwap': round(sum(z[2] * z[3] for z in rows) / sum(z[3] for z in rows), 10),
+        'max_trade_usdt': round(max(z[4] for z in rows), 6),
+        '_new_ids': new_ids,
+        'note': ('taker-side aggregate over %d newly seen prints (cross-run duplicates '
+                 'excluded: %d); not a persistent-flow signal' % (len(rows), cross_duplicates)),
     }
 
 
@@ -338,6 +389,9 @@ def candle_summary(r, step, requested_limit):
         'freshness': 'fresh' if last_close_age <= 2 * step else 'stale',
         'quality_flags': flags,
         'last_close_age_s': round(last_close_age, 3),
+        'stale_threshold_s': 2 * step,
+        'closed_only': True,
+        'excluded_unclosed': dropped['unclosed'],
         'interval_seconds': step,
         'requested_limit': requested_limit,
         'returned_rows': len(rows),
@@ -413,6 +467,11 @@ def collect():
                       'do not reuse fresh_at_capture'),
     }
 
+    try:
+        trade_state = json.loads(TRADE_STATE.read_text(encoding='utf-8')).get('pairs', {})
+    except (OSError, ValueError):
+        trade_state = {}
+
     def fetch(pair, key):
         endpoint, params = SPECS[key]
         return request(endpoint, currency_pair=pair, **params)
@@ -450,7 +509,13 @@ def collect():
                 if key == 'book':
                     val = book_summary(rec, pair)
                 elif key == 'trades':
-                    val = trade_summary(rec, pair)
+                    val = trade_summary(
+                        rec, pair, trade_state.get(pair, {}).get('ids', []))
+                    new_ids = val.pop('_new_ids', [])
+                    if new_ids:
+                        merged = list(trade_state.get(pair, {}).get('ids', [])) + new_ids
+                        trade_state[pair] = {'ids': merged[-TRADE_STATE_MAX_IDS:],
+                                             'last_run_id': run_id}
                 else:
                     val = candle_summary(rec, STEP[key], SPECS[key][1]['limit'])
                 slot[key] = {
@@ -490,7 +555,7 @@ def collect():
             total += 1
             slot = summary['pairs'][pair].get(key, {})
             st = slot.get('status', 'error')
-            if st == 'ok':
+            if st in ('ok', 'no_new_trades'):
                 ok += 1
             elif st == 'incomplete':
                 incomplete += 1
@@ -512,6 +577,11 @@ def collect():
         except Exception as e:  # noqa: BLE001
             summary['diagnostics'] = {'dns_error': str(e)}
 
+    summary['trade_dedup'] = {
+        'enabled': True,
+        'state_file': TRADE_STATE.as_posix(),
+        'max_ids_per_pair': TRADE_STATE_MAX_IDS,
+    }
     (OUT / 'latest.json').write_text(
         json.dumps(summary, ensure_ascii=False, separators=(',', ':'), allow_nan=False),
         encoding='utf-8')
@@ -524,8 +594,57 @@ def collect():
         overall = 'degraded'
     else:
         overall = 'ok'
+    coverage = {}
+    staleness = {'evaluated_at_utc': summary['collector_finished_utc'],
+                 'thresholds_s': STALE_THRESHOLDS_S, 'per_dataset': {}}
+    for p in PAIRS:
+        detail = {}
+        for k in ORDER:
+            slot = summary['pairs'][p].get(k, {})
+            st = slot.get('status', 'missing')
+            if k == 'book':
+                req = SPECS['book'][1]['limit']
+                got = min(slot.get('levels', {}).get('bids', 0),
+                          slot.get('levels', {}).get('asks', 0))
+            elif k == 'trades':
+                req = SPECS['trades'][1]['limit']
+                got = slot.get('count', 0)
+            else:
+                req = SPECS[k][1]['limit']
+                got = slot.get('count', 0)
+            detail[k] = {
+                'requested': req,
+                'got': got,
+                'pct': round(min(1.0, got / req) * 100, 2) if req else None,
+                'covered': st in ('ok', 'incomplete', 'no_new_trades'),
+                'status': st,
+            }
+            if k == 'trades':
+                age = slot.get('last_trade_age_s')
+            elif k == 'book':
+                age = slot.get('source_age_s')
+            else:
+                age = slot.get('last_close_age_s')
+            thr = STALE_THRESHOLDS_S[k]
+            if age is None:
+                verdict = 'unknown'
+            elif age > thr:
+                verdict = 'stale'
+            else:
+                verdict = 'fresh'
+            staleness['per_dataset']['%s/%s' % (p, k)] = {
+                'age_s': age, 'threshold_s': thr, 'verdict': verdict}
+        covered = [k for k in ORDER if detail[k]['covered']]
+        coverage[p] = {
+            'expected_datasets': len(ORDER),
+            'covered_datasets': len(covered),
+            'coverage_pct': round(len(covered) / len(ORDER) * 100, 2),
+            'missing_datasets': [k for k in ORDER if k not in covered],
+            'detail': detail,
+        }
+
     health = {
-        'schema': 1,
+        'schema': 2,
         'run_id': run_id,
         'generated_utc': summary['collector_finished_utc'],
         'overall': overall,
@@ -538,14 +657,27 @@ def collect():
             '%s/%s' % (p, k): {
                 'status': summary['pairs'][p].get(k, {}).get('status', 'missing'),
                 'freshness': summary['pairs'][p].get(k, {}).get('freshness'),
+                'count': summary['pairs'][p].get(k, {}).get('count'),
+                'unclosed_excluded': summary['pairs'][p].get(k, {}).get('excluded_unclosed'),
             }
             for p in PAIRS for k in ORDER
         },
+        'coverage': coverage,
+        'staleness': staleness,
+        'closed_candles_only': True,
         'failures': summary['failures'],
         'latest_json': 'data/latest.json',
     }
     (OUT / 'health.json').write_text(
         json.dumps(health, ensure_ascii=False, indent=1, allow_nan=False), encoding='utf-8')
+
+    TRADE_STATE.write_text(
+        json.dumps({'schema': 1,
+                    'updated_utc': summary['collector_finished_utc'],
+                    'max_ids_per_pair': TRADE_STATE_MAX_IDS,
+                    'pairs': trade_state},
+                   ensure_ascii=False, separators=(',', ':')),
+        encoding='utf-8')
 
     manifest = write_manifest(run_id, summary['collector_started_utc'])
 
