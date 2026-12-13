@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "run_id": "20261213T042615Z",
+ "generated_utc": "2026-12-13T04:26:16.553Z",
+ "overall": "degraded",
+ "requested_endpoints": 10,
+ "ok_endpoints": 10,
+ "incomplete_endpoints": 0,
+ "error_endpoints": 0,
+ "stale_freshness_endpoints": 2,
+ "per_dataset": {
+  "GEOD_USDT/book": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "GEOD_USDT/trades": {
+   "status": "ok",
+   "freshness": "stale"
+  },
+  "GEOD_USDT/15m": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "GEOD_USDT/1h": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "GEOD_USDT/1d": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "DBR_USDT/book": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "DBR_USDT/trades": {
+   "status": "ok",
+   "freshness": "stale"
+  },
+  "DBR_USDT/15m": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "DBR_USDT/1h": {
+   "status": "ok",
+   "freshness": "fresh"
+  },
+  "DBR_USDT/1d": {
+   "status": "ok",
+   "freshness": "fresh"
+  }
+ },
+ "failures": [],
+ "latest_json": "data/latest.json"
+}
