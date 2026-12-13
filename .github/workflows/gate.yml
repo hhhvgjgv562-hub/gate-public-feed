@@ -1,0 +1,62 @@
+name: Gate public market feed
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gate-public-feed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Runner and network facts
+        run: |
+          python3 -V
+          date -u
+          echo "runner=$RUNNER_NAME image=$ImageOS"
+          getent hosts api.gateio.ws || echo "dns_lookup_failed"
+          curl -sS -o /dev/null -w 'probe_http=%{http_code} dns=%{time_namelookup}s total=%{time_total}s\n' \
+            'https://api.gateio.ws/api/v4/spot/currency_pairs/GEOD_USDT' || echo "probe_failed"
+
+      - name: Unit tests
+        run: python3 -m unittest -v test_collect.py
+
+      - name: Collect public market data
+        id: collect
+        run: python3 collect.py
+
+      - name: Show health summary
+        if: always()
+        run: |
+          ls -lR data raw || true
+          python3 -c "import json;print(json.dumps(json.load(open('data/health.json')),indent=1,ensure_ascii=False))"
+
+      - name: Commit snapshot
+        if: always()
+        run: |
+          git config user.name 'gate-public-feed'
+          git config user.email 'gate-public-feed@users.noreply.github.com'
+          git add data/latest.json data/health.json data/manifest.json
+          git diff --cached --quiet || git commit -m "data: public market snapshot run ${GITHUB_RUN_ID}"
+          git push
+
+      - name: Archive raw evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-raw-${{ github.run_id }}
+          path: |
+            raw/
+            data/
+            reports/
+          retention-days: 1
+          if-no-files-found: error
