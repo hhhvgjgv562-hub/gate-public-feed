@@ -5,8 +5,9 @@ import tempfile
 import unittest
 
 import collect
-from collect import (book_summary, candle_summary, dataset_age, freshness_verdict,
-                     impact, overall_status, pair_info_summary, sha256_file,
+from collect import (book_summary, candle_summary, closed_4h_window_summary,
+                     dataset_age, freshness_verdict, impact, liquidity_block,
+                     overall_status, pair_info_summary, sha256_file,
                      ticker_summary, trade_summary, window_trades_summary)
 
 
@@ -417,6 +418,113 @@ class TestManifest(unittest.TestCase):
     def test_latest_json_is_serialisable(self):
         doc = {'a': 1.5, 'b': None}
         self.assertEqual(json.loads(json.dumps(doc))['a'], 1.5)
+
+
+class TestClosedFourHourWindow(unittest.TestCase):
+    def setUp(self):
+        self._limit = collect.TRADE_PAGE_LIMIT
+        collect.TRADE_PAGE_LIMIT = 2
+        self.cut = 1750003200  # exactly on a UTC 4h boundary
+
+    def tearDown(self):
+        collect.TRADE_PAGE_LIMIT = self._limit
+
+    def candle(self, open_ts, quote):
+        return {'fetched_at': open_ts + 14400, 'http_status': 200,
+                'data': [[str(open_ts), str(quote), '0.2', '0.2', '0.2', '0.2',
+                          str(quote / 0.2), 'true']]}
+
+    def pages(self):
+        rows = [window_row(1, 'buy', 0.2, 100, (self.cut - 1000) * 1000),
+                window_row(2, 'sell', 0.2, 50, (self.cut - 900) * 1000)]
+        return [window_page(rows, fetched_at=self.cut)]
+
+    def test_aligned_window_matches_candle_volume(self):
+        res = {'cut': self.cut, 'pages': self.pages(),
+               'candle': self.candle(self.cut - 14400, 30.0)}
+        x = closed_4h_window_summary(res, 'GEOD_USDT')
+        self.assertEqual(x['window_kind'], 'closed_utc_4h')
+        self.assertTrue(x['cross_check']['aligned'])
+        self.assertTrue(x['cross_check']['applicable'])
+        self.assertAlmostEqual(x['cross_check']['trades_quote_volume'], 30.0, places=6)
+        self.assertAlmostEqual(x['cross_check']['candle_quote_volume'], 30.0, places=6)
+        self.assertEqual(x['cross_check']['agreement'], 'match')
+        self.assertFalse(x['absorb_eligible'])
+        self.assertFalse(x['accumulation_signal'])
+
+    def test_volume_mismatch_is_not_usable(self):
+        res = {'cut': self.cut, 'pages': self.pages(),
+               'candle': self.candle(self.cut - 14400, 60.0)}
+        x = closed_4h_window_summary(res, 'GEOD_USDT')
+        self.assertEqual(x['cross_check']['agreement'], 'mismatch')
+        self.assertGreater(x['cross_check']['volume_deviation_pct'], 1.0)
+
+    def test_missing_candle_is_not_applicable(self):
+        res = {'cut': self.cut, 'pages': self.pages(),
+               'candle': {'fetched_at': self.cut, 'http_status': 200, 'data': []}}
+        x = closed_4h_window_summary(res, 'GEOD_USDT')
+        self.assertFalse(x['cross_check']['aligned'])
+        self.assertFalse(x['cross_check']['applicable'])
+        self.assertIn('must not be reported as a closed 4h window',
+                      x['cross_check']['reason'])
+
+    def test_rolling_window_is_not_labelled_closed(self):
+        x = window_trades_summary(self.pages(), 'GEOD_USDT', 14400,
+                                  self.cut - 14400, self.cut, 12)
+        self.assertNotIn('window_kind', x)
+        self.assertFalse(x['absorb_eligible'])
+
+
+class TestWindowCoverageUnits(unittest.TestCase):
+    def setUp(self):
+        self._limit = collect.TRADE_PAGE_LIMIT
+        collect.TRADE_PAGE_LIMIT = 2
+
+    def tearDown(self):
+        collect.TRADE_PAGE_LIMIT = self._limit
+
+    def test_no_seconds_ratio_and_explicit_pagination(self):
+        rows = [window_row(1, 'buy', 0.2, 10, 900000)]
+        x = window_trades_summary([window_page(rows)], 'GEOD_USDT', 3600, 0, 1000, 12)
+        self.assertNotIn('pct', x)
+        self.assertEqual(x['coverage_metric'], 'trades_count_and_pagination')
+        self.assertEqual(x['trades_count'], 1)
+        self.assertTrue(x['pagination']['complete'])
+        self.assertFalse(x['pagination']['truncated'])
+        self.assertEqual(x['pagination']['page_limit'], 2)
+
+    def test_truncated_window_marks_pagination_incomplete(self):
+        rows = [window_row(i, 'buy', 0.2, 1, 900000 + i) for i in (1, 2)]
+        pages = [window_page(rows) for _ in range(12)]
+        x = window_trades_summary(pages, 'GEOD_USDT', 3600, 0, 1000, 12)
+        self.assertEqual(x['status'], 'truncated')
+        self.assertFalse(x['pagination']['complete'])
+        self.assertTrue(x['pagination']['last_page_full'])
+
+
+class TestLiquidity(unittest.TestCase):
+    def bars(self, count, zero):
+        return {'count': count, 'zero_volume_count': zero}
+
+    def test_half_zero_bars_is_elevated_liquidity_risk(self):
+        x = liquidity_block(self.bars(99, 50), {'status': 'ok'})
+        self.assertTrue(x['liquidity_risk'])
+        self.assertEqual(x['risk_label'], 'elevated')
+        self.assertAlmostEqual(x['zero_volume_15m_ratio'], 0.5051, places=4)
+        self.assertFalse(x['accumulation_signal'])
+        self.assertIn('not shrinking-volume accumulation', x['interpretation'])
+
+    def test_zero_trade_window_is_high_risk(self):
+        x = liquidity_block(self.bars(99, 0), {'status': 'zero_trades_in_window'})
+        self.assertEqual(x['risk_label'], 'high')
+        self.assertTrue(x['zero_trade_15m_window'])
+        self.assertFalse(x['accumulation_signal'])
+
+    def test_third_of_bars_zero_is_normal(self):
+        x = liquidity_block(self.bars(99, 36), {'status': 'ok'})
+        self.assertFalse(x['liquidity_risk'])
+        self.assertEqual(x['risk_label'], 'normal')
+        self.assertAlmostEqual(x['zero_volume_15m_ratio'], 0.3636, places=4)
 
 
 if __name__ == '__main__':
