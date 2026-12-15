@@ -431,8 +431,6 @@ def trade_summary(r, pair, seen_ids=None):
         flags.append('unknown_side_dropped')
     if counters['malformed']:
         flags.append('malformed_trade_dropped')
-    if counters['cross_run_duplicate']:
-        flags.append('cross_run_duplicate_dropped')
     if counters['duplicate_id']:
         flags.append('duplicate_id_dropped')
     if age > STALE_THRESHOLDS_S['trades']:
@@ -450,6 +448,7 @@ def trade_summary(r, pair, seen_ids=None):
         'count': len(rows),
         'new_count': len(rows),
         'dropped': counters,
+        'cross_run_duplicates_excluded': counters['cross_run_duplicate'],
         'first_trade': utc(rows[0]['time']),
         'last_trade': utc(rows[-1]['time']),
         'last_trade_age_s': round(age, 3),
