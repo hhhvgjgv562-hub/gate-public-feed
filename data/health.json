@@ -1,13 +1,13 @@
 {
  "schema": 2,
- "run_id": "20261215T024736Z",
- "generated_utc": "2026-12-15T02:47:38.567Z",
- "overall": "ok",
+ "run_id": "20261215T024759Z",
+ "generated_utc": "2026-12-15T02:48:01.760Z",
+ "overall": "degraded",
  "requested_endpoints": 10,
  "ok_endpoints": 10,
  "incomplete_endpoints": 0,
  "error_endpoints": 0,
- "stale_freshness_endpoints": 0,
+ "stale_freshness_endpoints": 1,
  "per_dataset": {
   "GEOD_USDT/book": {
    "status": "ok",
@@ -16,9 +16,9 @@
    "unclosed_excluded": null
   },
   "GEOD_USDT/trades": {
-   "status": "no_new_trades",
-   "freshness": "unknown",
-   "count": 0,
+   "status": "ok",
+   "freshness": "stale",
+   "count": 1,
    "unclosed_excluded": null
   },
   "GEOD_USDT/15m": {
@@ -86,10 +86,10 @@
     },
     "trades": {
      "requested": 100,
-     "got": 0,
-     "pct": 0.0,
+     "got": 1,
+     "pct": 1.0,
      "covered": true,
-     "status": "no_new_trades"
+     "status": "ok"
     },
     "15m": {
      "requested": 100,
@@ -159,7 +159,7 @@
   }
  },
  "staleness": {
-  "evaluated_at_utc": "2026-12-15T02:47:38.567Z",
+  "evaluated_at_utc": "2026-12-15T02:48:01.760Z",
   "thresholds_s": {
    "book": 600,
    "trades": 600,
@@ -169,32 +169,32 @@
   },
   "per_dataset": {
    "GEOD_USDT/book": {
-    "age_s": 2.345,
+    "age_s": 3.24,
     "threshold_s": 600,
     "verdict": "fresh"
    },
    "GEOD_USDT/trades": {
-    "age_s": null,
+    "age_s": 3.126,
     "threshold_s": 600,
-    "verdict": "unknown"
+    "verdict": "fresh"
    },
    "GEOD_USDT/15m": {
-    "age_s": 158.567,
+    "age_s": 180.003,
     "threshold_s": 1800,
     "verdict": "fresh"
    },
    "GEOD_USDT/1h": {
-    "age_s": 2856.851,
+    "age_s": 2881.759,
     "threshold_s": 7200,
     "verdict": "fresh"
    },
    "GEOD_USDT/1d": {
-    "age_s": 10056.854,
+    "age_s": 10080.068,
     "threshold_s": 172800,
     "verdict": "fresh"
    },
    "DBR_USDT/book": {
-    "age_s": 1.26,
+    "age_s": 1.479,
     "threshold_s": 600,
     "verdict": "fresh"
    },
@@ -204,17 +204,17 @@
     "verdict": "unknown"
    },
    "DBR_USDT/15m": {
-    "age_s": 157.3,
+    "age_s": 180.635,
     "threshold_s": 1800,
     "verdict": "fresh"
    },
    "DBR_USDT/1h": {
-    "age_s": 2857.559,
+    "age_s": 2880.951,
     "threshold_s": 7200,
     "verdict": "fresh"
    },
    "DBR_USDT/1d": {
-    "age_s": 10057.793,
+    "age_s": 10081.211,
     "threshold_s": 172800,
     "verdict": "fresh"
    }
