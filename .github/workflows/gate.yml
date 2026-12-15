@@ -2,6 +2,11 @@ name: Gate public market feed
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/**'
+      - 'raw/**'
   schedule:
     - cron: '9,24,39,54 * * * *'
 
@@ -10,7 +15,7 @@ permissions:
 
 concurrency:
   group: gate-public-feed
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   collect:
@@ -20,11 +25,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Runner and network facts
+      - name: Runner, event and network facts
         run: |
           python3 -V
           date -u
-          echo "runner=$RUNNER_NAME image=$ImageOS"
+          echo "event=$GITHUB_EVENT_NAME run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT workflow=$GITHUB_WORKFLOW"
+          echo "runner=$RUNNER_NAME image=$ImageOS ref=$GITHUB_REF"
+          python3 -c "import json,os;p=json.load(open(os.environ['GITHUB_EVENT_PATH']));print('event_payload_schedule=',p.get('schedule'))"
           getent hosts api.gateio.ws || echo "dns_lookup_failed"
           curl -sS -o /dev/null -w 'probe_http=%{http_code} dns=%{time_namelookup}s total=%{time_total}s\n' \
             'https://api.gateio.ws/api/v4/spot/currency_pairs/GEOD_USDT' || echo "probe_failed"
@@ -36,19 +43,20 @@ jobs:
         id: collect
         run: python3 collect.py
 
-      - name: Show health summary
+      - name: Show health and recomputed freshness
         if: always()
         run: |
           ls -lR data raw || true
-          python3 -c "import json;print(json.dumps(json.load(open('data/health.json')),indent=1,ensure_ascii=False))"
+          python3 -c "import json;print(json.dumps(json.load(open('data/health.json')),indent=1,ensure_ascii=False))" || true
+          python3 collect.py --freshness data/latest.json || true
 
       - name: Commit snapshot
         if: always()
         run: |
           git config user.name 'gate-public-feed'
           git config user.email 'gate-public-feed@users.noreply.github.com'
-          git add data/latest.json data/health.json data/manifest.json data/trade_state.json
-          git diff --cached --quiet || git commit -m "data: public market snapshot run ${GITHUB_RUN_ID}"
+          git add -A data
+          git diff --cached --quiet || git commit -m "data: public market snapshot run ${GITHUB_RUN_ID} event=${GITHUB_EVENT_NAME}"
           git push
 
       - name: Archive raw evidence
