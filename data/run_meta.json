@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "run_id": "20261215T034758Z",
+ "run_id": "20261215T135129Z",
  "trigger": {
-  "event": "repository_dispatch",
-  "run_id": "49457871763",
+  "event": "schedule",
+  "run_id": "49555653401",
   "run_attempt": "1",
   "workflow": "Gate public market feed",
-  "runner": "GitHub Actions 1000000015",
+  "runner": "GitHub Actions 1000000016",
   "repository": "hhhvgjgv562-hub/gate-public-feed",
-  "schedule_cron": null,
+  "schedule_cron": "9,24,39,54 * * * *",
   "payload_keys": [
-   "action",
-   "branch",
-   "client_payload",
    "repository",
-   "sender"
+   "schedule",
+   "workflow"
   ],
-  "counts_as_schedule_evidence": false
+  "counts_as_schedule_evidence": true
  },
- "collector_started_utc": "2026-12-15T03:47:58.711Z",
- "collector_finished_utc": "2026-12-15T03:48:01.828Z",
- "duration_ms": 3116.3,
+ "collector_started_utc": "2026-12-15T13:51:29.211Z",
+ "collector_finished_utc": "2026-12-15T13:51:32.749Z",
+ "duration_ms": 3537.6,
  "overall": "degraded",
  "datasets_ok": 22,
  "datasets_incomplete": 0,
  "datasets_error": 0,
- "http_requests": 26,
- "schedule_evidence": "event=repository_dispatch: manual/local run, must not be counted as a scheduled cycle"
+ "http_requests": 24,
+ "schedule_evidence": "event=schedule: counts as one real scheduled cycle"
 }
