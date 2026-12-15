@@ -2,6 +2,8 @@ name: Gate public market feed
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [gate-feed-manual]
   push:
     branches: [main]
     paths-ignore:
