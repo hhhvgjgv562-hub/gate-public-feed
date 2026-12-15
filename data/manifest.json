@@ -1,75 +1,130 @@
 {
  "schema": 1,
- "run_id": "20261215T024759Z",
- "collector_started_utc": "2026-12-15T02:47:59.318Z",
- "generated_utc": "2026-12-15T02:48:01.762Z",
+ "run_id": "20261215T024908Z",
+ "collector_started_utc": "2026-12-15T02:49:08.883Z",
+ "generated_utc": "2026-12-15T02:49:13.424Z",
  "algorithm": "sha256",
  "note": "manifest.json 不登记自身；其余 data/ 与 raw/ 文件全部登记",
  "files": [
   {
    "path": "data/health.json",
-   "bytes": 4189,
-   "sha256": "79161afa21492670f94c917e781b22b560c8141b36659d9630645cb9d92862ff"
+   "bytes": 18744,
+   "sha256": "299a8f07ff3600fd35b7f5d42014725a14447f3f240a377ff25325cda0fc1f9e"
   },
   {
    "path": "data/latest.json",
-   "bytes": 33967,
-   "sha256": "0a43cb225182f9d426f60100111b603230add84bc7c49a97558a4649745cbf66"
+   "bytes": 75692,
+   "sha256": "3cb354112cad26e78275eb5293c3144053614c6e7f4f7a23fbb815f71fdf1c47"
+  },
+  {
+   "path": "data/run_meta.json",
+   "bytes": 879,
+   "sha256": "c6d01158ba6bca9d643a53cac1ee3d75501261749f3568a6a1a2ef2f32340c9d"
   },
   {
    "path": "data/trade_state.json",
-   "bytes": 6206,
-   "sha256": "0d91314abe17588be65f0847231de34b7be38334c87828974bdc879af776908f"
+   "bytes": 6336,
+   "sha256": "41d7f3dcec1af7f550346afe400f88f3416339c5d4ab5aa4d2a73e146fbf985a"
   },
   {
-   "path": "raw/20261215T024759Z/DBR_USDT_15m.json",
+   "path": "raw/20261215T024908Z/DBR_USDT_15m.json",
    "bytes": 9400,
-   "sha256": "7779e6dce82106b8c5827ecef2f778d56dae46ab5f7db3ce88d42c9342ef59e8"
+   "sha256": "736f3763f15352fea6fa899253bde0f7eb9570c20efd096f81e5dda8fe26fe3b"
   },
   {
-   "path": "raw/20261215T024759Z/DBR_USDT_1d.json",
+   "path": "raw/20261215T024908Z/DBR_USDT_1d.json",
    "bytes": 6805,
-   "sha256": "fad14fa0673f72e777caec33b9986f9d5a928f7fb15ae460bb6af786270c7099"
+   "sha256": "ec13615909f6a5f4856861747eb81d37e77b0c73ba31644ba1144125d146cfdb"
   },
   {
-   "path": "raw/20261215T024759Z/DBR_USDT_1h.json",
-   "bytes": 7348,
-   "sha256": "8702cc07a60589dca31d4d60fff52d00c799ec9d39089b64c5223f59d9077c49"
+   "path": "raw/20261215T024908Z/DBR_USDT_1h.json",
+   "bytes": 18815,
+   "sha256": "8b9f0c3fd77b9e2bd9ade7c0a1c1d03f8343714e2caf4089f390ddf3fe5a1e3a"
   },
   {
-   "path": "raw/20261215T024759Z/DBR_USDT_book.json",
-   "bytes": 3887,
-   "sha256": "6aa0f624ddfb9c6cd99d24c1d308c5f81dcda20b4fe16669f00fcefa3b41a59f"
+   "path": "raw/20261215T024908Z/DBR_USDT_book.json",
+   "bytes": 3889,
+   "sha256": "be6a7f7e39af9ad1d2cf42141ff6a4bcceac3b77e71e366ffcf91cd389dd6526"
   },
   {
-   "path": "raw/20261215T024759Z/DBR_USDT_trades.json",
+   "path": "raw/20261215T024908Z/DBR_USDT_pair_info.json",
+   "bytes": 855,
+   "sha256": "de19069a514a89075e246d2d9e6ebc8c75167dd91579ca1c1ef84e11266aa25a"
+  },
+  {
+   "path": "raw/20261215T024908Z/DBR_USDT_ticker.json",
+   "bytes": 637,
+   "sha256": "0263706dbca79640da654bf23f5c186ece398e796833352063c106a9d16a3bd0"
+  },
+  {
+   "path": "raw/20261215T024908Z/DBR_USDT_trades.json",
    "bytes": 18763,
-   "sha256": "2663c80ed61f0b319085a54eb8980be14ba08d906b7973955d2528f330e36316"
+   "sha256": "2d91b815bf2b49dc7d0c4606f518b36e5cb80794f2d66d5ee830ab0826ff23c5"
   },
   {
-   "path": "raw/20261215T024759Z/GEOD_USDT_15m.json",
-   "bytes": 9369,
-   "sha256": "683806ff70c2db1148ed9fc6a59c43a4fe6df8ad7a6ac99dfcbf50b9f277b057"
+   "path": "raw/20261215T024908Z/DBR_USDT_trades_15m.json",
+   "bytes": 661,
+   "sha256": "45a8d504927469f390b8c638a7a55d114f3cb3faeffc07d312001eb4e165dd78"
   },
   {
-   "path": "raw/20261215T024759Z/GEOD_USDT_1d.json",
-   "bytes": 6677,
-   "sha256": "b74c80665ba8556ef344bb1f27ca81ca4215c7e6e3f89bd8a2b97ab7421c9767"
+   "path": "raw/20261215T024908Z/DBR_USDT_trades_1h.json",
+   "bytes": 2502,
+   "sha256": "705e338efce1e2b376c7e48d0a3a21b5e753bf45bf3d5b00541f316eaa3b7321"
   },
   {
-   "path": "raw/20261215T024759Z/GEOD_USDT_1h.json",
-   "bytes": 7331,
-   "sha256": "d5d5d06e4e908405996c7c1d8f73906bb156464ce0d379cd8c03cd9b244826aa"
+   "path": "raw/20261215T024908Z/DBR_USDT_trades_4h.json",
+   "bytes": 3960,
+   "sha256": "99c4eb213998992cfb1f2c44fb873c130a5afeeaa307bac8175db6782fbfc07d"
   },
   {
-   "path": "raw/20261215T024759Z/GEOD_USDT_book.json",
-   "bytes": 3923,
-   "sha256": "3a77964bdca569101d2b2dab6c43f35279074f8f5f62d086182c2c8838043af0"
+   "path": "raw/20261215T024908Z/GEOD_USDT_15m.json",
+   "bytes": 9370,
+   "sha256": "21fc935731557d4d1271747fc57ed99fc8886a071f3766ca3e62d9bb8f341ce8"
   },
   {
-   "path": "raw/20261215T024759Z/GEOD_USDT_trades.json",
-   "bytes": 18576,
-   "sha256": "2d37c7f7e5bb0a917da424035941b94a45067a212aee9f4789a43ddfdfa0ad62"
+   "path": "raw/20261215T024908Z/GEOD_USDT_1d.json",
+   "bytes": 6678,
+   "sha256": "fe52f5c72bb8910f080210b839fee7f09073fbc8fa3cd93a835e5772c533b66a"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_1h.json",
+   "bytes": 18635,
+   "sha256": "31d40ce52d01de416de3db87639ccda5676eb20e06dbca3d23788a100d9cece7"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_book.json",
+   "bytes": 3926,
+   "sha256": "78e4ac8d07582d4a1047b43b61ee2d62c6785bc264454f1e76a71ad54249ae50"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_pair_info.json",
+   "bytes": 863,
+   "sha256": "1898aa24e7a3bc61422acdd41e2ae2a78ff1b2a88bfc37029b13a6fe4a9f277b"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_ticker.json",
+   "bytes": 630,
+   "sha256": "39622528d2832b770f140125d1f4b9730b31341dea7d2b4760539bf8b476489b"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_trades.json",
+   "bytes": 18579,
+   "sha256": "1e8d34abf0573fa3ca2fb370dc0575d31b596f88435261fe2d4aec50f9ff9eb4"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_trades_15m.json",
+   "bytes": 23026,
+   "sha256": "926af1bcc09402e01ae54da7137421e886a39d36d582b535c2b1011411b92aaa"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_trades_1h.json",
+   "bytes": 309460,
+   "sha256": "1233bd5b231495089bb8a0476a63b1268f55309ef821c07b57d9d8a3851e5d94"
+  },
+  {
+   "path": "raw/20261215T024908Z/GEOD_USDT_trades_4h.json",
+   "bytes": 391824,
+   "sha256": "3e83b5818b314fc65788e1ee82d2237990a5c11b333987f193530123bd5601a3"
   }
  ]
 }
