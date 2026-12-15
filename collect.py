@@ -65,6 +65,8 @@ IMPACT_NOTIONALS = (250, 450, 500, 1000, 1500, 2500)
 TRADE_PAGE_LIMIT = 1000
 TRADE_MAX_PAGES = 12
 TRADE_WINDOWS = {'trades_15m': 900, 'trades_1h': 3600, 'trades_4h': 14400}
+WINDOW_KEYS = tuple(TRADE_WINDOWS) + ('trades_4h_closed',)
+LIQUIDITY_RISK_ZERO_RATIO = 0.5
 
 SPECS = {
     'pair_info': ('currency_pairs', None),
@@ -73,7 +75,7 @@ SPECS = {
     'trades': ('trades', {'limit': 100}),
 }
 ORDER = ('pair_info', 'ticker', 'book', 'trades', 'trades_15m', 'trades_1h',
-         'trades_4h', '15m', '1h', '1d')
+         'trades_4h', 'trades_4h_closed', '15m', '1h', '1d')
 DATASET_REQUESTS = len(ORDER) - len(TRADE_WINDOWS)  # fixed single-shot requests
 FAST_MOVE_LIMIT_S = 600
 CLOCK_SKEW_TOLERANCE_S = 2
@@ -518,6 +520,14 @@ def window_trades_summary(pages, pair, window_s, from_ts, to_ts, max_pages):
         'pair_verified': pair,
         'window': {'from_utc': utc(from_ts), 'to_utc': utc(to_ts),
                    'seconds': window_s},
+        'pagination': {'page_limit': TRADE_PAGE_LIMIT,
+                       'pages_fetched': counters['pages'],
+                       'rows_returned': counters['rows_returned'],
+                       'last_page_full': last_page_full,
+                       'truncated': truncated,
+                       'complete': (not truncated) and http_ok},
+        'coverage_metric': 'trades_count_and_pagination',
+        'trades_count': len(rows),
         'window_from_epoch_s': float(from_ts),
         'window_to_epoch_s': float(to_ts),
         'requested_page_limit': TRADE_PAGE_LIMIT,
@@ -601,6 +611,98 @@ def window_trades_summary(pages, pair, window_s, from_ts, to_ts, max_pages):
                 note=('fixed %ds window, %d unique prints; single-exchange taker-side '
                       'aggregate only, never treated as market-wide absorption'
                       % (window_s, len(rows))))
+
+
+def closed_4h_window_summary(res, pair):
+    """Fixed window that ends exactly on a closed UTC 4h boundary.
+
+    The rolling 4h window ends at request time, so it is not the same thing as a
+    closed 4h candle. This summary fetches the same-range closed candle and
+    cross-checks the trade quote volume against it; a mismatch is reported as
+    not applicable instead of being treated as a closed 4h signal.
+    """
+    pages = res.get('pages') or []
+    cut = int(res['cut'])
+    start = cut - 14400
+    out = window_trades_summary(pages, pair, 14400, start, cut, TRADE_MAX_PAGES)
+    out['window_kind'] = 'closed_utc_4h'
+    out['cut_utc'] = utc(cut)
+    out['window_label'] = '%s..%s (closed UTC 4h)' % (utc(start), utc(cut))
+    out['rolling_counterpart'] = 'trades_4h'
+    out['absorb_eligible'] = False
+    out['accumulation_signal'] = False
+    # A closed 4h window is up to 4h old by construction; freshness is judged on the
+    # same two-bar tolerance used for candles, not on the 600s rolling-print rule.
+    out['stale_threshold_s'] = 2 * 14400
+    age = out.get('last_trade_age_s')
+    if age is not None:
+        out['freshness'] = 'fresh' if age <= 2 * 14400 else 'stale'
+    out['temporal_note'] = ('closed window, not real-time; measured from the window end '
+                            '(%s), never from the request time' % utc(cut))
+    candle = res.get('candle') or {}
+    rows = candle.get('data') if isinstance(candle.get('data'), list) else []
+    bar = None
+    for row in rows:
+        try:
+            if int(row[0]) == start and str(row[7]).strip().lower() == 'true':
+                bar = row
+        except (TypeError, ValueError, IndexError):
+            continue
+    if bar is None:
+        out['cross_check'] = {
+            'aligned': False,
+            'reason': ('no closed 4h candle starting at %s; the rolling window must not '
+                       'be reported as a closed 4h window' % utc(start)),
+            'applicable': False,
+        }
+        return out
+    try:
+        candle_quote = float(bar[1])
+        candle_base = float(bar[6])
+    except (TypeError, ValueError):
+        candle_quote = candle_base = None
+    total = out.get('total_usdt') or 0.0
+    dev = None
+    if candle_quote and candle_quote > 0:
+        dev = abs(total - candle_quote) / candle_quote * 100
+    out['cross_check'] = {
+        'aligned': True,
+        'applicable': True,
+        'candle_open_utc': utc(start),
+        'candle_close_utc': utc(cut),
+        'candle_quote_volume': candle_quote,
+        'candle_base_volume': candle_base,
+        'trades_quote_volume': round(total, 6),
+        'volume_deviation_pct': round(dev, 4) if dev is not None else None,
+        'agreement': ('match' if dev is not None and dev <= 1.0 else
+                      'mismatch' if dev is not None else 'unknown'),
+        'note': ('trade window and candle cover the same closed 4h range; a mismatch '
+                 'means the two sources disagree and neither may be used as a closed '
+                 '4h volume figure'),
+    }
+    return out
+
+
+def liquidity_block(slot_15m, slot_window_15m):
+    """Treat zero-volume 15m bars as a liquidity fact, never as accumulation."""
+    closed = slot_15m.get('count') or 0
+    zero = slot_15m.get('zero_volume_count')
+    ratio = (zero / closed) if (closed and isinstance(zero, int)) else None
+    zero_window = slot_window_15m.get('status') == 'zero_trades_in_window'
+    risk = bool(zero_window or (ratio is not None and ratio >= LIQUIDITY_RISK_ZERO_RATIO))
+    return {
+        'closed_15m_bars': closed,
+        'zero_volume_15m_bars': zero,
+        'zero_volume_15m_ratio': round(ratio, 4) if ratio is not None else None,
+        'zero_trade_15m_window': zero_window,
+        'liquidity_risk': risk,
+        'risk_label': 'high' if zero_window else ('elevated' if risk else 'normal'),
+        'threshold_zero_ratio': LIQUIDITY_RISK_ZERO_RATIO,
+        'accumulation_signal': False,
+        'interpretation': ('half or more of the closed 15m bars have zero volume (or the '
+                           'current 15m window has no trades): that is thin or absent '
+                           'trading, not shrinking-volume accumulation'),
+    }
 
 
 def candle_summary(r, step, requested_limit, required_min):
@@ -790,8 +892,8 @@ def trigger_meta():
     return meta
 
 
-def fetch_window(pair, window_s):
-    to_ts = int(time.time())
+def fetch_window(pair, window_s, to_ts=None):
+    to_ts = int(time.time()) if to_ts is None else int(to_ts)
     from_ts = to_ts - window_s
     pages = []
     for page in range(1, TRADE_MAX_PAGES + 1):
@@ -845,6 +947,13 @@ def collect():
         trade_state = {}
 
     def fetch(pair, key):
+        if key == 'trades_4h_closed':
+            cut = int(time.time()) // 14400 * 14400
+            res = fetch_window(pair, 14400, to_ts=cut)
+            res['cut'] = cut
+            res['candle'] = request('candlesticks', {'currency_pair': pair,
+                                                     'interval': '4h', 'limit': 3})
+            return res
         if key in TRADE_WINDOWS:
             return fetch_window(pair, TRADE_WINDOWS[key])
         if key in CANDLE_SPECS:
@@ -871,15 +980,18 @@ def collect():
                 summary['failures'].append({'pair': pair, 'dataset': key,
                                             'error': slot[key]['error']})
                 continue
-            if key in TRADE_WINDOWS:
+            if key in WINDOW_KEYS:
                 pages = rec['pages']
-                http_requests[0] += len(pages)
+                http_requests[0] += len(pages) + (1 if key == 'trades_4h_closed' else 0)
                 raw_path = raw_dir / ('%s_%s.json' % (pair, key))
                 raw_path.write_text(json.dumps(pages, separators=(',', ':')),
                                     encoding='utf-8')
                 try:
-                    val = window_trades_summary(pages, pair, rec['window_s'],
-                                                rec['from'], rec['to'], TRADE_MAX_PAGES)
+                    if key == 'trades_4h_closed':
+                        val = closed_4h_window_summary(rec, pair)
+                    else:
+                        val = window_trades_summary(pages, pair, rec['window_s'],
+                                                    rec['from'], rec['to'], TRADE_MAX_PAGES)
                 except Exception as e:  # noqa: BLE001
                     val = {'status': 'invalid', 'freshness': 'unknown',
                            'error': '%s: %s' % (type(e).__name__, e),
@@ -996,6 +1108,10 @@ def collect():
         'datasets_per_pair': len(ORDER),
     }
     summary['all_endpoints_collected'] = erroneous == 0
+    summary['liquidity'] = {
+        p: liquidity_block(summary['pairs'][p].get('15m', {}),
+                           summary['pairs'][p].get('trades_15m', {}))
+        for p in PAIRS}
     summary['collector_finished_utc'] = utc(time.time())
     summary['duration_ms'] = round((time.time() - started) * 1000, 1)
     if erroneous:
@@ -1040,8 +1156,8 @@ def collect():
                 req = BOOK_LIMIT
                 got = min(slot.get('levels', {}).get('bids', 0),
                           slot.get('levels', {}).get('asks', 0))
-            elif k in TRADE_WINDOWS:
-                req = slot.get('window', {}).get('seconds')
+            elif k in WINDOW_KEYS:
+                req = None
                 got = slot.get('count', 0)
             elif k == 'trades':
                 req = SPECS['trades'][1]['limit']
@@ -1060,6 +1176,20 @@ def collect():
                                   'zero_trades_in_window', 'truncated'),
                 'status': st,
             }
+            if k in WINDOW_KEYS:
+                pag = slot.get('pagination') or {}
+                detail[k].update({
+                    'metric': 'trades_count',
+                    'metric_note': ('pct 对成交窗口为 null：笔数与窗口秒数量纲不同，'
+                                    '笔数/秒数不是覆盖率'),
+                    'window_seconds': slot.get('window', {}).get('seconds'),
+                    'page_count': pag.get('pages_fetched'),
+                    'page_limit': pag.get('page_limit'),
+                    'last_page_full': pag.get('last_page_full'),
+                    'pages_complete': pag.get('complete'),
+                    'window_kind': slot.get('window_kind', 'rolling'),
+                    'cross_check': (slot.get('cross_check') or {}).get('agreement'),
+                })
             name = '%s/%s' % (p, k)
             age = slot.get('age_at_read_s')
             thr = slot.get('stale_threshold_s')
@@ -1135,6 +1265,14 @@ def collect():
             for p in PAIRS for k in ORDER
         },
         'coverage': coverage,
+        'coverage_field_note': ('coverage.detail.pct 仅对 book / candles 有意义；成交窗口的 '
+                                'trades 笔数与窗口秒数量纲不同，pct 一律为 null，改用 '
+                                'trades_count / window_seconds / pagination 判断完整性'),
+        'liquidity': summary['liquidity'],
+        'liquidity_note': ('15m 零成交柱是流动性事实：占比≥50% 或当前窗口零成交记为 '
+                           'liquidity_risk，accumulation_signal 恒为 false，不得解读为缩量吸筹'),
+        'stale_data_note': ('新鲜度按读取时刻重算；stale/unknown 的数据不得用于实时判断。'
+                            '15 分钟采集周期本身不能保证 10 分钟盘口新鲜度'),
         'staleness': freshness,
         'closed_candles_only': True,
         'failures': summary['failures'],
