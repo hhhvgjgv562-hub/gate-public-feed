@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "run_id": "20261226T001448Z",
+ "run_id": "20261226T061303Z",
  "trigger": {
   "event": "schedule",
-  "run_id": "51869371413",
+  "run_id": "51907635851",
   "run_attempt": "1",
   "workflow": "Gate public market feed",
-  "runner": "GitHub Actions 1000000060",
+  "runner": "GitHub Actions 1000000061",
   "repository": "hhhvgjgv562-hub/gate-public-feed",
   "schedule_cron": "9,24,39,54 * * * *",
   "payload_keys": [
@@ -16,9 +16,9 @@
   ],
   "counts_as_schedule_evidence": true
  },
- "collector_started_utc": "2026-12-26T00:14:48.791Z",
- "collector_finished_utc": "2026-12-26T00:14:51.283Z",
- "duration_ms": 2491.4,
+ "collector_started_utc": "2026-12-26T06:13:03.944Z",
+ "collector_finished_utc": "2026-12-26T06:13:07.010Z",
+ "duration_ms": 3065.8,
  "overall": "degraded",
  "datasets_ok": 22,
  "datasets_incomplete": 0,
