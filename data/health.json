@@ -1,22 +1,18 @@
 {
  "schema": 3,
- "run_id": "20261227T012243Z",
- "generated_utc": "2026-12-27T01:22:46.435Z",
+ "run_id": "20261227T072548Z",
+ "generated_utc": "2026-12-27T07:25:52.378Z",
  "overall": "degraded",
  "overall_ok": false,
  "blocking_issues": [
   "GEOD_USDT/pair_info freshness unknown (no usable source timestamp)",
   "GEOD_USDT/ticker freshness unknown (no usable source timestamp)",
-  "GEOD_USDT/trades stale: age 1241.521s > 600s",
-  "GEOD_USDT/trades_15m freshness unknown (no usable source timestamp)",
-  "GEOD_USDT/trades_1h stale: age 1241.521s > 600s",
-  "GEOD_USDT/trades_4h stale: age 1241.521s > 600s",
+  "GEOD_USDT/trades stale: age 793.451s > 600s",
+  "GEOD_USDT/trades_15m stale: age 793.451s > 600s",
+  "GEOD_USDT/trades_1h stale: age 793.451s > 600s",
+  "GEOD_USDT/trades_4h stale: age 793.451s > 600s",
   "DBR_USDT/pair_info freshness unknown (no usable source timestamp)",
-  "DBR_USDT/ticker freshness unknown (no usable source timestamp)",
-  "DBR_USDT/trades stale: age 2240.807s > 600s",
-  "DBR_USDT/trades_15m freshness unknown (no usable source timestamp)",
-  "DBR_USDT/trades_1h stale: age 2240.807s > 600s",
-  "DBR_USDT/trades_4h stale: age 2240.807s > 600s"
+  "DBR_USDT/ticker freshness unknown (no usable source timestamp)"
  ],
  "transport": {
   "http_requests": 24,
@@ -30,7 +26,7 @@
    "GEOD_USDT/ticker": "ok",
    "GEOD_USDT/book": "ok",
    "GEOD_USDT/trades": "ok",
-   "GEOD_USDT/trades_15m": "zero_trades_in_window",
+   "GEOD_USDT/trades_15m": "ok",
    "GEOD_USDT/trades_1h": "ok",
    "GEOD_USDT/trades_4h": "ok",
    "GEOD_USDT/trades_4h_closed": "ok",
@@ -41,7 +37,7 @@
    "DBR_USDT/ticker": "ok",
    "DBR_USDT/book": "ok",
    "DBR_USDT/trades": "ok",
-   "DBR_USDT/trades_15m": "zero_trades_in_window",
+   "DBR_USDT/trades_15m": "ok",
    "DBR_USDT/trades_1h": "ok",
    "DBR_USDT/trades_4h": "ok",
    "DBR_USDT/trades_4h_closed": "ok",
@@ -54,7 +50,7 @@
   "availability_pct": 100.0
  },
  "freshness": {
-  "evaluated_at_utc": "2026-12-27T01:22:46.435Z",
+  "evaluated_at_utc": "2026-12-27T07:25:52.378Z",
   "rule": "age = now - source_epoch_s; unknown when the source exposes no timestamp",
   "thresholds_s": {
    "book": 600,
@@ -83,64 +79,64 @@
     "known": false
    },
    "GEOD_USDT/book": {
-    "source_time": "2026-12-27T01:22:42.599Z",
-    "age_s": 3.836,
+    "source_time": "2026-12-27T07:25:45.922Z",
+    "age_s": 6.457,
     "threshold_s": 600,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/trades": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_15m": {
-    "source_time": null,
-    "age_s": null,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
-    "verdict": "unknown",
-    "known": false
+    "verdict": "stale",
+    "known": true
    },
    "GEOD_USDT/trades_1h": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_4h": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_4h_closed": {
-    "source_time": "2026-12-26T23:54:26.517Z",
-    "age_s": 5299.918,
+    "source_time": "2026-12-27T02:23:27.976Z",
+    "age_s": 18144.402,
     "threshold_s": 28800,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/15m": {
-    "source_time": "2026-12-27T01:15:00.000Z",
-    "age_s": 466.435,
+    "source_time": "2026-12-27T07:15:00.000Z",
+    "age_s": 652.379,
     "threshold_s": 1800,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/1h": {
-    "source_time": "2026-12-27T01:00:00.000Z",
-    "age_s": 1366.435,
+    "source_time": "2026-12-27T07:00:00.000Z",
+    "age_s": 1552.379,
     "threshold_s": 7200,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/1d": {
     "source_time": "2026-12-27T00:00:00.000Z",
-    "age_s": 4966.435,
+    "age_s": 26752.379,
     "threshold_s": 172800,
     "verdict": "fresh",
     "known": true
@@ -160,64 +156,64 @@
     "known": false
    },
    "DBR_USDT/book": {
-    "source_time": "2026-12-27T01:22:44.200Z",
-    "age_s": 2.235,
+    "source_time": "2026-12-27T07:25:49.543Z",
+    "age_s": 2.836,
     "threshold_s": 600,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_15m": {
-    "source_time": null,
-    "age_s": null,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "unknown",
-    "known": false
+    "verdict": "fresh",
+    "known": true
    },
    "DBR_USDT/trades_1h": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_4h": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_4h_closed": {
-    "source_time": "2026-12-26T23:59:37.358Z",
-    "age_s": 4989.076,
+    "source_time": "2026-12-27T03:46:01.783Z",
+    "age_s": 13190.596,
     "threshold_s": 28800,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/15m": {
-    "source_time": "2026-12-27T01:15:00.000Z",
-    "age_s": 466.435,
+    "source_time": "2026-12-27T07:15:00.000Z",
+    "age_s": 652.379,
     "threshold_s": 1800,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/1h": {
-    "source_time": "2026-12-27T01:00:00.000Z",
-    "age_s": 1366.435,
+    "source_time": "2026-12-27T07:00:00.000Z",
+    "age_s": 1552.379,
     "threshold_s": 7200,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/1d": {
     "source_time": "2026-12-27T00:00:00.000Z",
-    "age_s": 4966.435,
+    "age_s": 26752.379,
     "threshold_s": 172800,
     "verdict": "fresh",
     "known": true
@@ -249,9 +245,11 @@
     "data_quality": "warn"
    },
    "GEOD_USDT/trades_15m": {
-    "status": "zero_trades_in_window",
-    "quality_flags": [],
-    "data_quality": "pass"
+    "status": "ok",
+    "quality_flags": [
+     "stale_last_trade"
+    ],
+    "data_quality": "warn"
    },
    "GEOD_USDT/trades_1h": {
     "status": "ok",
@@ -306,29 +304,23 @@
    },
    "DBR_USDT/trades": {
     "status": "ok",
-    "quality_flags": [
-     "stale_last_trade"
-    ],
-    "data_quality": "warn"
+    "quality_flags": [],
+    "data_quality": "pass"
    },
    "DBR_USDT/trades_15m": {
-    "status": "zero_trades_in_window",
+    "status": "ok",
     "quality_flags": [],
     "data_quality": "pass"
    },
    "DBR_USDT/trades_1h": {
     "status": "ok",
-    "quality_flags": [
-     "stale_last_trade"
-    ],
-    "data_quality": "warn"
+    "quality_flags": [],
+    "data_quality": "pass"
    },
    "DBR_USDT/trades_4h": {
     "status": "ok",
-    "quality_flags": [
-     "stale_last_trade"
-    ],
-    "data_quality": "warn"
+    "quality_flags": [],
+    "data_quality": "pass"
    },
    "DBR_USDT/trades_4h_closed": {
     "status": "ok",
@@ -359,6 +351,10 @@
     "flag": "stale_last_trade"
    },
    {
+    "dataset": "GEOD_USDT/trades_15m",
+    "flag": "stale_last_trade"
+   },
+   {
     "dataset": "GEOD_USDT/trades_1h",
     "flag": "stale_last_trade"
    },
@@ -371,18 +367,6 @@
     "flag": "stale_last_trade"
    },
    {
-    "dataset": "DBR_USDT/trades",
-    "flag": "stale_last_trade"
-   },
-   {
-    "dataset": "DBR_USDT/trades_1h",
-    "flag": "stale_last_trade"
-   },
-   {
-    "dataset": "DBR_USDT/trades_4h",
-    "flag": "stale_last_trade"
-   },
-   {
     "dataset": "DBR_USDT/trades_4h_closed",
     "flag": "stale_last_trade"
    }
@@ -392,8 +376,8 @@
  "ok_endpoints": 22,
  "incomplete_endpoints": 0,
  "error_endpoints": 0,
- "stale_freshness_endpoints": 6,
- "unknown_freshness_endpoints": 6,
+ "stale_freshness_endpoints": 4,
+ "unknown_freshness_endpoints": 4,
  "per_dataset": {
   "GEOD_USDT/pair_info": {
    "status": "ok",
@@ -434,19 +418,21 @@
    ]
   },
   "GEOD_USDT/trades_15m": {
-   "status": "zero_trades_in_window",
-   "freshness": "unknown",
-   "freshness_at_read": "unknown",
-   "count": 0,
+   "status": "ok",
+   "freshness": "stale",
+   "freshness_at_read": "stale",
+   "count": 2,
    "required_min": null,
    "unclosed_excluded": null,
-   "quality_flags": []
+   "quality_flags": [
+    "stale_last_trade"
+   ]
   },
   "GEOD_USDT/trades_1h": {
    "status": "ok",
    "freshness": "stale",
    "freshness_at_read": "stale",
-   "count": 54,
+   "count": 34,
    "required_min": null,
    "unclosed_excluded": null,
    "quality_flags": [
@@ -457,7 +443,7 @@
    "status": "ok",
    "freshness": "stale",
    "freshness_at_read": "stale",
-   "count": 202,
+   "count": 110,
    "required_min": null,
    "unclosed_excluded": null,
    "quality_flags": [
@@ -468,7 +454,7 @@
    "status": "ok",
    "freshness": "fresh",
    "freshness_at_read": "fresh",
-   "count": 235,
+   "count": 88,
    "required_min": null,
    "unclosed_excluded": null,
    "quality_flags": [
@@ -531,51 +517,45 @@
   },
   "DBR_USDT/trades": {
    "status": "ok",
-   "freshness": "stale",
-   "freshness_at_read": "stale",
-   "count": 14,
+   "freshness": "fresh",
+   "freshness_at_read": "fresh",
+   "count": 25,
    "required_min": null,
    "unclosed_excluded": null,
-   "quality_flags": [
-    "stale_last_trade"
-   ]
+   "quality_flags": []
   },
   "DBR_USDT/trades_15m": {
-   "status": "zero_trades_in_window",
-   "freshness": "unknown",
-   "freshness_at_read": "unknown",
-   "count": 0,
+   "status": "ok",
+   "freshness": "fresh",
+   "freshness_at_read": "fresh",
+   "count": 15,
    "required_min": null,
    "unclosed_excluded": null,
    "quality_flags": []
   },
   "DBR_USDT/trades_1h": {
    "status": "ok",
-   "freshness": "stale",
-   "freshness_at_read": "stale",
-   "count": 8,
+   "freshness": "fresh",
+   "freshness_at_read": "fresh",
+   "count": 15,
    "required_min": null,
    "unclosed_excluded": null,
-   "quality_flags": [
-    "stale_last_trade"
-   ]
+   "quality_flags": []
   },
   "DBR_USDT/trades_4h": {
    "status": "ok",
-   "freshness": "stale",
-   "freshness_at_read": "stale",
-   "count": 14,
+   "freshness": "fresh",
+   "freshness_at_read": "fresh",
+   "count": 23,
    "required_min": null,
    "unclosed_excluded": null,
-   "quality_flags": [
-    "stale_last_trade"
-   ]
+   "quality_flags": []
   },
   "DBR_USDT/trades_4h_closed": {
    "status": "ok",
    "freshness": "fresh",
    "freshness_at_read": "fresh",
-   "count": 5,
+   "count": 14,
    "required_min": null,
    "unclosed_excluded": null,
    "quality_flags": [
@@ -647,10 +627,10 @@
     },
     "trades_15m": {
      "requested": null,
-     "got": 0,
+     "got": 2,
      "pct": null,
      "covered": true,
-     "status": "zero_trades_in_window",
+     "status": "ok",
      "metric": "trades_count",
      "metric_note": "pct 对成交窗口为 null：笔数与窗口秒数量纲不同，笔数/秒数不是覆盖率",
      "window_seconds": 900,
@@ -663,7 +643,7 @@
     },
     "trades_1h": {
      "requested": null,
-     "got": 54,
+     "got": 34,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -679,7 +659,7 @@
     },
     "trades_4h": {
      "requested": null,
-     "got": 202,
+     "got": 110,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -695,7 +675,7 @@
     },
     "trades_4h_closed": {
      "requested": null,
-     "got": 235,
+     "got": 88,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -754,24 +734,24 @@
     },
     "book": {
      "requested": 100,
-     "got": 66,
-     "pct": 66.0,
+     "got": 68,
+     "pct": 68.0,
      "covered": true,
      "status": "ok"
     },
     "trades": {
      "requested": 100,
-     "got": 14,
-     "pct": 14.0,
+     "got": 25,
+     "pct": 25.0,
      "covered": true,
      "status": "ok"
     },
     "trades_15m": {
      "requested": null,
-     "got": 0,
+     "got": 15,
      "pct": null,
      "covered": true,
-     "status": "zero_trades_in_window",
+     "status": "ok",
      "metric": "trades_count",
      "metric_note": "pct 对成交窗口为 null：笔数与窗口秒数量纲不同，笔数/秒数不是覆盖率",
      "window_seconds": 900,
@@ -784,7 +764,7 @@
     },
     "trades_1h": {
      "requested": null,
-     "got": 8,
+     "got": 15,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -800,7 +780,7 @@
     },
     "trades_4h": {
      "requested": null,
-     "got": 14,
+     "got": 23,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -816,7 +796,7 @@
     },
     "trades_4h_closed": {
      "requested": null,
-     "got": 5,
+     "got": 14,
      "pct": null,
      "covered": true,
      "status": "ok",
@@ -858,22 +838,22 @@
  "liquidity": {
   "GEOD_USDT": {
    "closed_15m_bars": 99,
-   "zero_volume_15m_bars": 30,
-   "zero_volume_15m_ratio": 0.303,
-   "zero_trade_15m_window": true,
-   "liquidity_risk": true,
-   "risk_label": "high",
+   "zero_volume_15m_bars": 38,
+   "zero_volume_15m_ratio": 0.3838,
+   "zero_trade_15m_window": false,
+   "liquidity_risk": false,
+   "risk_label": "normal",
    "threshold_zero_ratio": 0.5,
    "accumulation_signal": false,
    "interpretation": "half or more of the closed 15m bars have zero volume (or the current 15m window has no trades): that is thin or absent trading, not shrinking-volume accumulation"
   },
   "DBR_USDT": {
    "closed_15m_bars": 99,
-   "zero_volume_15m_bars": 71,
-   "zero_volume_15m_ratio": 0.7172,
-   "zero_trade_15m_window": true,
+   "zero_volume_15m_bars": 75,
+   "zero_volume_15m_ratio": 0.7576,
+   "zero_trade_15m_window": false,
    "liquidity_risk": true,
-   "risk_label": "high",
+   "risk_label": "elevated",
    "threshold_zero_ratio": 0.5,
    "accumulation_signal": false,
    "interpretation": "half or more of the closed 15m bars have zero volume (or the current 15m window has no trades): that is thin or absent trading, not shrinking-volume accumulation"
@@ -882,7 +862,7 @@
  "liquidity_note": "15m 零成交柱是流动性事实：占比≥50% 或当前窗口零成交记为 liquidity_risk，accumulation_signal 恒为 false，不得解读为缩量吸筹",
  "stale_data_note": "新鲜度按读取时刻重算；stale/unknown 的数据不得用于实时判断。15 分钟采集周期本身不能保证 10 分钟盘口新鲜度",
  "staleness": {
-  "evaluated_at_utc": "2026-12-27T01:22:46.435Z",
+  "evaluated_at_utc": "2026-12-27T07:25:52.378Z",
   "rule": "age = now - source_epoch_s; unknown when the source exposes no timestamp",
   "thresholds_s": {
    "book": 600,
@@ -911,64 +891,64 @@
     "known": false
    },
    "GEOD_USDT/book": {
-    "source_time": "2026-12-27T01:22:42.599Z",
-    "age_s": 3.836,
+    "source_time": "2026-12-27T07:25:45.922Z",
+    "age_s": 6.457,
     "threshold_s": 600,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/trades": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_15m": {
-    "source_time": null,
-    "age_s": null,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
-    "verdict": "unknown",
-    "known": false
+    "verdict": "stale",
+    "known": true
    },
    "GEOD_USDT/trades_1h": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_4h": {
-    "source_time": "2026-12-27T01:02:04.913Z",
-    "age_s": 1241.521,
+    "source_time": "2026-12-27T07:12:38.928Z",
+    "age_s": 793.451,
     "threshold_s": 600,
     "verdict": "stale",
     "known": true
    },
    "GEOD_USDT/trades_4h_closed": {
-    "source_time": "2026-12-26T23:54:26.517Z",
-    "age_s": 5299.918,
+    "source_time": "2026-12-27T02:23:27.976Z",
+    "age_s": 18144.402,
     "threshold_s": 28800,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/15m": {
-    "source_time": "2026-12-27T01:15:00.000Z",
-    "age_s": 466.435,
+    "source_time": "2026-12-27T07:15:00.000Z",
+    "age_s": 652.379,
     "threshold_s": 1800,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/1h": {
-    "source_time": "2026-12-27T01:00:00.000Z",
-    "age_s": 1366.435,
+    "source_time": "2026-12-27T07:00:00.000Z",
+    "age_s": 1552.379,
     "threshold_s": 7200,
     "verdict": "fresh",
     "known": true
    },
    "GEOD_USDT/1d": {
     "source_time": "2026-12-27T00:00:00.000Z",
-    "age_s": 4966.435,
+    "age_s": 26752.379,
     "threshold_s": 172800,
     "verdict": "fresh",
     "known": true
@@ -988,64 +968,64 @@
     "known": false
    },
    "DBR_USDT/book": {
-    "source_time": "2026-12-27T01:22:44.200Z",
-    "age_s": 2.235,
+    "source_time": "2026-12-27T07:25:49.543Z",
+    "age_s": 2.836,
     "threshold_s": 600,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_15m": {
-    "source_time": null,
-    "age_s": null,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "unknown",
-    "known": false
+    "verdict": "fresh",
+    "known": true
    },
    "DBR_USDT/trades_1h": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_4h": {
-    "source_time": "2026-12-27T00:45:25.628Z",
-    "age_s": 2240.807,
+    "source_time": "2026-12-27T07:16:59.319Z",
+    "age_s": 533.059,
     "threshold_s": 600,
-    "verdict": "stale",
+    "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/trades_4h_closed": {
-    "source_time": "2026-12-26T23:59:37.358Z",
-    "age_s": 4989.076,
+    "source_time": "2026-12-27T03:46:01.783Z",
+    "age_s": 13190.596,
     "threshold_s": 28800,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/15m": {
-    "source_time": "2026-12-27T01:15:00.000Z",
-    "age_s": 466.435,
+    "source_time": "2026-12-27T07:15:00.000Z",
+    "age_s": 652.379,
     "threshold_s": 1800,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/1h": {
-    "source_time": "2026-12-27T01:00:00.000Z",
-    "age_s": 1366.435,
+    "source_time": "2026-12-27T07:00:00.000Z",
+    "age_s": 1552.379,
     "threshold_s": 7200,
     "verdict": "fresh",
     "known": true
    },
    "DBR_USDT/1d": {
     "source_time": "2026-12-27T00:00:00.000Z",
-    "age_s": 4966.435,
+    "age_s": 26752.379,
     "threshold_s": 172800,
     "verdict": "fresh",
     "known": true
