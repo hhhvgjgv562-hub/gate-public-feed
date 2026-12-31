@@ -1,140 +1,140 @@
 {
  "schema": 1,
- "run_id": "20261231T164855Z",
- "collector_started_utc": "2026-12-31T16:48:55.278Z",
- "generated_utc": "2026-12-31T16:48:58.781Z",
+ "run_id": "20261231T221957Z",
+ "collector_started_utc": "2026-12-31T22:19:57.960Z",
+ "generated_utc": "2026-12-31T22:20:00.782Z",
  "algorithm": "sha256",
  "note": "manifest.json 不登记自身；其余 data/ 与 raw/ 文件全部登记",
  "files": [
   {
    "path": "data/health.json",
-   "bytes": 24034,
-   "sha256": "0982162aed2506b074b48e8c94b812ad885b4d1f13d0347caed69e84b1442c26"
+   "bytes": 24239,
+   "sha256": "998a7840add9b875302db0af27154aff6ac658507bafb2b5cb92a0af9d301fa0"
   },
   {
    "path": "data/latest.json",
-   "bytes": 82447,
-   "sha256": "8d751ed4e85ce67b8c50273c03c44503d654b4899e2b68eb18347034bdddc349"
+   "bytes": 82632,
+   "sha256": "85a9faf45c0a8aceb03037c1c5245f529c822dce47b36ee166b9d14daa2c7211"
   },
   {
    "path": "data/run_meta.json",
    "bytes": 745,
-   "sha256": "6343f983ee4a880a1f8eb3c4974cabbf29ec9dc50a3f51631e5c3e730f530c4c"
+   "sha256": "f028fbe1d4103f0906e2806761c42889ff4fa812bac88856c18a5cb60f5d6026"
   },
   {
    "path": "data/trade_state.json",
    "bytes": 80196,
-   "sha256": "ed6dd050c05985c76cbbb9ac3f282d5ff44fa8f58ad0009d08c97bec3b96a6ec"
+   "sha256": "1cc534bd86719200a9ca71730e6c4ddc062d4c826111a308f35aacd963279a66"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_15m.json",
-   "bytes": 9419,
-   "sha256": "52c3da930c2ca232c4e0826b88c356da3c2461e47e8b7d307236aad8cb10e266"
+   "path": "raw/20261231T221957Z/DBR_USDT_15m.json",
+   "bytes": 9454,
+   "sha256": "b66e33d932bdd1b15233f15bae7e22e87d8a26a1a48c8f03976908cd41f6237b"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_1d.json",
-   "bytes": 6796,
-   "sha256": "ff6ec8b4ce2a07318c2c3ae4e5e98a6b8a9fabedf1524e87e3d23700246619fc"
+   "path": "raw/20261231T221957Z/DBR_USDT_1d.json",
+   "bytes": 6794,
+   "sha256": "1523a9749fa6bc5f09a593f1aad17f0368c75f8d3360d0e503310f342c3bf188"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_1h.json",
-   "bytes": 18298,
-   "sha256": "0fe4a424df479825507a81f4ee937147ff2495bc0e0289771aa2f2022870f758"
+   "path": "raw/20261231T221957Z/DBR_USDT_1h.json",
+   "bytes": 18315,
+   "sha256": "05d23d08b25ed52519fe781d277a2570c2bc86c5122dba52b35a3b782e5cfed3"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_book.json",
-   "bytes": 3882,
-   "sha256": "e6af64ad29b859b601954ce03121638964013ca8ad3514dd9694ef5829b8de34"
+   "path": "raw/20261231T221957Z/DBR_USDT_book.json",
+   "bytes": 3816,
+   "sha256": "81d358fb9fad22baeb717c32381481656b7ecf2b43d709f84f4458d79b646e42"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_pair_info.json",
-   "bytes": 836,
-   "sha256": "ba9e1d2107d18ac2f7eab68ae3fa94a33f50f58c35268f7785fc1eecf13162cb"
+   "path": "raw/20261231T221957Z/DBR_USDT_pair_info.json",
+   "bytes": 837,
+   "sha256": "d2a40fa33b87aba8c6bb7e289bc895a812836ed8626abecf16b620749c106f46"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_ticker.json",
-   "bytes": 637,
-   "sha256": "1662ce18c375b642bf32dfddf60d8482d102c2d57e96f2e13b4bf2e75dff70da"
+   "path": "raw/20261231T221957Z/DBR_USDT_ticker.json",
+   "bytes": 633,
+   "sha256": "4de6562ffa3561866015d30188a9d435272b6c73dff8070a884f9196e5f33fff"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_trades.json",
-   "bytes": 18736,
-   "sha256": "212f77117d52aa6a5ce05b2a55977ce6aa2befbd4c5593e760c87b5ef395bcd7"
+   "path": "raw/20261231T221957Z/DBR_USDT_trades.json",
+   "bytes": 18762,
+   "sha256": "33b83c347edde57fba24b87ca21a11dbc478c801e13f83edde729acb17a319b7"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_trades_15m.json",
-   "bytes": 2685,
-   "sha256": "4e4ee36479a00947568eec536dbe2847b7a9f732b0baebb07b7b0009e941e1eb"
+   "path": "raw/20261231T221957Z/DBR_USDT_trades_15m.json",
+   "bytes": 846,
+   "sha256": "01d7faa6f484dad8ad9c8d2d62ac888c49ca0fc0b3eea115a8a15bf9a8f66a26"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_trades_1h.json",
-   "bytes": 4897,
-   "sha256": "60bf8c954b358ca1983c104ba44c9208213b5449aa615cf31136fc455b8e65f4"
+   "path": "raw/20261231T221957Z/DBR_USDT_trades_1h.json",
+   "bytes": 3041,
+   "sha256": "c5e225deaa6b15ba43f37bc6654c45640d85d66b82c8773fa4a481a958bcad55"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_trades_4h.json",
-   "bytes": 20291,
-   "sha256": "fec7bfd0f339109c21a81788271a21d86e8a83c1eae2258c769cb1393dca6815"
+   "path": "raw/20261231T221957Z/DBR_USDT_trades_4h.json",
+   "bytes": 26875,
+   "sha256": "0dacefb30970f66e486e6535b743c190f75ebf11792a3759ffb11d77273f12da"
   },
   {
-   "path": "raw/20261231T164855Z/DBR_USDT_trades_4h_closed.json",
-   "bytes": 26190,
-   "sha256": "1420044b1a57631b0da7c3081998aa5d5282033e3ac74c30dd857392f1e518da"
+   "path": "raw/20261231T221957Z/DBR_USDT_trades_4h_closed.json",
+   "bytes": 20274,
+   "sha256": "8010040b783ef2eddc9935a694bc4375ff5169302b746b907b267cbb396c6e20"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_15m.json",
-   "bytes": 9423,
-   "sha256": "5643545ef0b20c6acfdad9784ececefc1ce74568aeb50e2e6655d275be8fcbcb"
+   "path": "raw/20261231T221957Z/GEOD_USDT_15m.json",
+   "bytes": 9438,
+   "sha256": "085b1394840003ad805883b2ab2835f01974071d6990b5d7f42b4c5153264994"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_1d.json",
-   "bytes": 6688,
-   "sha256": "da8373976c74a486215720f4a9abcc239dfdcfcd207991d3b85bc8288df05073"
+   "path": "raw/20261231T221957Z/GEOD_USDT_1d.json",
+   "bytes": 6686,
+   "sha256": "e26823b0d24f50acf547fe765f1b0df531ee314473ea566ede07b9825eb357d9"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_1h.json",
-   "bytes": 18630,
-   "sha256": "d49e41ac6be40f64808f02b0819d99311104fc6717dce5b5ceea60ec3b7ab82a"
+   "path": "raw/20261231T221957Z/GEOD_USDT_1h.json",
+   "bytes": 18631,
+   "sha256": "59371d2c39dd8272d8787355ffff81bd3977c985080cba47f07e83a33560e60e"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_book.json",
-   "bytes": 3918,
-   "sha256": "95592da588d9e7582dc2c832d258a1b5af890e6aa9ecde0ecd2f5d6060b905b1"
+   "path": "raw/20261231T221957Z/GEOD_USDT_book.json",
+   "bytes": 3930,
+   "sha256": "2e0be1d4bfeebfd2052ef73a9ad087cf1df3d5f0a77bb3117686e5893859c893"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_pair_info.json",
+   "path": "raw/20261231T221957Z/GEOD_USDT_pair_info.json",
    "bytes": 847,
-   "sha256": "37629068d0a819f6e25bdb590a62385bd0718b53f5a253918cdeadeeec90a2b5"
+   "sha256": "cc481645f5bd32636c73c8a40a6dd909e25b1722edae7c490c8ae1a956f3f710"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_ticker.json",
-   "bytes": 629,
-   "sha256": "08368bf715ea48eca7233ce19f04851a4e5ebd849aa3b976f8b9e526b70f0b3d"
+   "path": "raw/20261231T221957Z/GEOD_USDT_ticker.json",
+   "bytes": 628,
+   "sha256": "824d1a030c91c375c56cc693fcfde2a54f94418b3cb391f9d4b5f87037025765"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_trades.json",
-   "bytes": 18551,
-   "sha256": "25980fddf9b067b176ccea752519625ff30550cb341bfa0d8614e322058ca262"
+   "path": "raw/20261231T221957Z/GEOD_USDT_trades.json",
+   "bytes": 18574,
+   "sha256": "2aeea595ec578df1ad78bff0906276288731541e7ebdd5830eb4773e32045581"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_trades_15m.json",
-   "bytes": 1386,
-   "sha256": "390536e40f004097f58b9e49ab257e38b9f7e3d07466700b91510e245c0fa65e"
+   "path": "raw/20261231T221957Z/GEOD_USDT_trades_15m.json",
+   "bytes": 7038,
+   "sha256": "586ef655e7e3c0dfc712063513c05d83f59a4c7491fbf166f0d53674d87f8a63"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_trades_1h.json",
-   "bytes": 10465,
-   "sha256": "70a87da446f1927edddcd8f7d603aa5100902b803062e44ed6315e42c3d1a4ce"
+   "path": "raw/20261231T221957Z/GEOD_USDT_trades_1h.json",
+   "bytes": 9754,
+   "sha256": "5dd6d76afce8126e6d6ec5f6c50dc37d6ac5c2a7df09ec8909c59224390382a7"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_trades_4h.json",
-   "bytes": 36376,
-   "sha256": "ef7b7160f7f4e7c056c3c6d53b2514727a845a5de105a81d717c4ce24ca20c5b"
+   "path": "raw/20261231T221957Z/GEOD_USDT_trades_4h.json",
+   "bytes": 85114,
+   "sha256": "1d9018d4f20c3fb66b1b78f33b5ad699404e8a4b9ddd130e8e611ff35eadc235"
   },
   {
-   "path": "raw/20261231T164855Z/GEOD_USDT_trades_4h_closed.json",
-   "bytes": 28927,
-   "sha256": "8246d8b0684d4eeeb95712502b5d333dd7a57c5df60f794c49cf2e36113e4578"
+   "path": "raw/20261231T221957Z/GEOD_USDT_trades_4h_closed.json",
+   "bytes": 90568,
+   "sha256": "e2c5855b9b86327e42f86031109e29b1c67b62e1afe815044aa1ff29a23cd2a4"
   }
  ]
 }
